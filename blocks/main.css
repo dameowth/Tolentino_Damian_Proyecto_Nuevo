@@ -1,0 +1,117 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 935px;
+  margin: 0 auto 48px;
+  padding: 0 20px;
+}
+
+.cards-grid:empty::after {
+  content: "Aún no hay publicaciones. Usa «Crear post» para añadir la primera.";
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  border-radius: 22px;
+  text-align: center;
+  color: var(--text-soft);
+  box-shadow: var(--inset);
+}
+
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--bg);
+  box-shadow: var(--raised);
+  animation: card-in 0.35s ease;
+}
+
+.card__image-wrap {
+  padding: 6px;
+  border-radius: 16px;
+  box-shadow: var(--inset-sm);
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 11px;
+  cursor: zoom-in;
+}
+
+.card__title {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.card__btn--like {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.card__btn.neu-btn--round {
+  width: 40px;
+  height: 40px;
+}
+
+.card__btn--edit {
+  margin-right: auto;
+}
+
+.card__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card__btn--like.neu-btn--active,
+.card__btn--dislike.neu-btn--active {
+  color: var(--danger);
+}
+
+.card__btn--like.neu-btn--active .card__icon {
+  fill: currentColor;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

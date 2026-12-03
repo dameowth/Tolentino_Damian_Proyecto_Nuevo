@@ -1,0 +1,26 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 20px 8px;
+  background: var(--bg);
+}
+
+.top__container {
+  max-width: 935px;
+  margin: 0 auto;
+  padding: 10px 14px 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 22px;
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+}
+
+.top__brand {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+}

@@ -1,0 +1,116 @@
+body {
+  --bg: #e4e9f1;
+  --text: #3b4262;
+  --text-soft: #666e8e;
+  --light: #ffffff;
+  --dark: #a9b5ca;
+  --accent: #6c63ff;
+  --danger: #e04a62;
+  --overlay: rgba(72, 82, 112, 0.35);
+
+  --raised: 9px 9px 18px var(--dark), -9px -9px 18px var(--light);
+  --raised-sm: 5px 5px 10px var(--dark), -5px -5px 10px var(--light);
+  --inset: inset 6px 6px 12px var(--dark), inset -6px -6px 12px var(--light);
+  --inset-sm: inset 3px 3px 6px var(--dark), inset -3px -3px 6px var(--light);
+
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+  --bg: #2a2e37;
+  --text: #e8ebf5;
+  --text-soft: #9aa1bb;
+  --light: #363b47;
+  --dark: #1c1f26;
+  --accent: #9a93ff;
+  --danger: #ff7085;
+  --overlay: rgba(10, 12, 18, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+main {
+  flex: 1;
+}
+
+.neu-btn {
+  background: var(--bg);
+  color: var(--text);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--raised-sm);
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.neu-btn:hover {
+  color: var(--accent);
+}
+
+.neu-btn:active,
+.neu-btn--active {
+  box-shadow: var(--inset-sm);
+}
+
+.neu-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.neu-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.neu-btn--round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.neu-btn--accent {
+  color: var(--accent);
+}
+
+.neu-btn--danger {
+  color: var(--danger);
+}
+
+.footer {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.footer__text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
